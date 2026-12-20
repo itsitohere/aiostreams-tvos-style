@@ -2399,6 +2399,15 @@ html[data-tv] [data-ui='wide-card'] [data-ui='wide-card-image']::before {
   font-weight: 400;
   text-shadow: inherit;
 }
+/* On a TV, More is its own rounded button, so the "…" sits just before it,
+   where the summary is cut, instead of inside it. */
+html[data-tv] [data-ui='overview-more'] {
+  padding-inline-start: 0.5rem !important;
+}
+html[data-tv] [data-ui='overview-more']::before {
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + 0.25rem);
+}
 [data-ui='overview-more'] {
   color: #fff !important;
   font-weight: 600 !important;
