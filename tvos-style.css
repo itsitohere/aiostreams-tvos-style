@@ -1359,7 +1359,7 @@ html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) [
 html[data-tv] [data-page='home'] [data-ui='hero-meta'] > * {
   flex-shrink: 0;
 }
-html[data-tv] [data-page='home'] [data-ui='hero-meta'] [data-name='scores'] > span {
+html[data-tv] [data-page='home'] [data-ui='hero-meta'] span:has(> [data-ui='score']) {
   flex-wrap: nowrap !important;
 }
 /* No slide dots on the TV banner. */
