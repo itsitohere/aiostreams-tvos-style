@@ -1144,7 +1144,7 @@ html[data-tv] [data-ui='item-page'] [data-ui='overview'] > p {
    buttons (or the hero's Play / More info), the top bar slides away, as it
    does in the rows on Home, leaving just the artwork. Going up to it brings
    it back. Only a transform, the same slide the app itself uses. */
-html[data-tv]:has(:is([data-ui='item-header'], [data-ui='hero']):focus-within) [data-ui='top-tabs'] {
+html[data-tv]:has(:is([data-ui='item-header'], [data-ui='hero'], [data-ui='hero'] ~ [data-ui='home-rows']):focus-within) [data-ui='top-tabs'] {
   transform: translateY(-180%);
 }
 
@@ -1307,13 +1307,62 @@ html[data-tv][data-nav='tv-top'] [data-page='home'] [data-ui='backdrop-frame'] {
   mask-image: none !important;
 }
 
-/* Going down into the rows, the hero's words step back and leave the picture,
-   instead of being cut by the scroll. Coming back up brings them in again. */
-html[data-tv] [data-page='home'] [data-ui='hero']:not([data-follow]) :is([data-ui='hero-content'], [data-ui='hero-dots']) {
-  transition: opacity 320ms var(--vt-ease) !important;
+/* TV, "Rotate through featured titles", laid out like "Follow the selected
+   card": the hero keeps the top half and keeps rotating, and under it one row
+   at a time, its cards sized to fit whole, scrolling in its own box as follow
+   mode does. The artwork runs on behind the rows to the bottom of the screen.
+   Plain layout only, nothing animated is added; the rows scroll with the
+   app's own glide, as in follow mode. */
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]),
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] {
+  --vt-rot-hero: calc(50dvh + var(--top-bar, 0px) * 0.3);
 }
-html[data-tv] [data-page='home'] [data-ui='hero']:not([data-follow]):has(~ [data-ui='home-rows']:focus-within) :is([data-ui='hero-content'], [data-ui='hero-dots']) {
-  opacity: 0 !important;
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) {
+  height: var(--vt-rot-hero) !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) > :is([data-ui='hero-art'], [data-ui='hero-shade']) {
+  bottom: calc(var(--vt-rot-hero) - 100dvh) !important;
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) > [data-ui='hero-shade'][data-name='bottom'] {
+  height: calc(100dvh * 2 / 3) !important;
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] {
+  --row-card-h: calc(100dvh - var(--vt-rot-hero) - 4.25rem);
+  --vt-follow-card: calc((var(--row-card-h) - 2.75rem) * 0.95);
+  height: calc(100dvh - var(--vt-rot-hero));
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-top: 2rem !important;
+  padding-bottom: 4rem !important;
+  /* Takes back the page's own bottom padding, so the page itself never scrolls. */
+  margin-bottom: -4rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 2rem);
+  mask-image: linear-gradient(to bottom, transparent, black 2rem);
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] > * + * {
+  margin-top: 4rem !important;
+}
+@media (min-width: 1024px) {
+  html[data-tv][data-nav='tv-top'] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] {
+    margin-inline-start: -2.5rem !important;
+    padding-inline-start: 2.5rem !important;
+  }
+}
+/* Not !important, so a card opening into its preview can still widen itself. */
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] [data-ui='media-row'][data-shape='wide'] [data-ui='media-row-item'] {
+  flex-basis: calc(var(--vt-follow-card) * 16 / 9 + 1rem);
+  max-width: none;
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] [data-ui='media-row'][data-shape='poster'] [data-ui='media-row-item'] {
+  flex-basis: calc((var(--vt-follow-card) - var(--poster-text, 3rem)) * 2 / 3 + 1rem);
+  max-width: none;
+}
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] [data-ui='media-row'][data-shape='square'] [data-ui='media-row-item'] {
+  flex-basis: calc(var(--vt-follow-card) - var(--poster-text, 3rem) + 1rem);
+  max-width: none;
 }
 
 /* A focused landscape card opens into the app's own preview; the title that
