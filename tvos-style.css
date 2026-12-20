@@ -1343,6 +1343,40 @@ html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 2rem);
   mask-image: linear-gradient(to bottom, transparent, black 2rem);
 }
+/* TV rotate hero: the details sit in the middle of the banner, top to
+   bottom (below where the top bar shows), still on the left. */
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) [data-ui='hero-content'] {
+  top: var(--top-bar, 0px) !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0 !important;
+  padding-bottom: 0 !important;
+}
+/* No slide dots on the TV banner. */
+html[data-tv] [data-page='home'] [data-ui='hero-dots'] {
+  display: none !important;
+}
+/* Sleeker banner buttons on a TV, the same size as on title pages. */
+html[data-tv] [data-page='home'] [data-ui='hero-actions'] {
+  gap: 0.5rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-action'] {
+  height: 2.625rem !important;
+  font-size: 0.9375rem !important;
+  padding-inline: 1.125rem 1.25rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-action'] svg {
+  font-size: 1.0625rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-action'][data-name='play'] {
+  min-width: 8.5rem;
+  padding-inline: 1.125rem 1.375rem !important;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-action']:not([data-name='play']):not(:focus-visible) {
+  background: rgb(255 255 255 / 0.14) !important;
+}
 /* The app only re-checks which rows are near the screen when the page
    scrolls or changes size, and here the page never scrolls, so rows further
    down never loaded. Moving between rows flips the page's height by one
