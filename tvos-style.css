@@ -1354,6 +1354,14 @@ html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) [
   gap: 0 !important;
   padding-bottom: 0 !important;
 }
+/* Ratings stay on one line and keep their own width; if the row runs out of
+   room, the genres move to the next line instead of the ratings stacking. */
+html[data-tv] [data-page='home'] [data-ui='hero-meta'] > * {
+  flex-shrink: 0;
+}
+html[data-tv] [data-page='home'] [data-ui='hero-meta'] [data-name='scores'] > span {
+  flex-wrap: nowrap !important;
+}
 /* No slide dots on the TV banner. */
 html[data-tv] [data-page='home'] [data-ui='hero-dots'] {
   display: none !important;
