@@ -1337,10 +1337,18 @@ html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~
   scrollbar-width: none;
   padding-top: 2rem !important;
   padding-bottom: 4rem !important;
-  /* Takes back the page's own bottom padding, so the page itself never scrolls. */
-  margin-bottom: -4rem;
+  /* Takes back the page's own bottom padding (and a pixel more, see below),
+     so the page itself never scrolls. */
+  margin-bottom: calc(-4rem - 1px);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 2rem);
   mask-image: linear-gradient(to bottom, transparent, black 2rem);
+}
+/* The app only re-checks which rows are near the screen when the page
+   scrolls or changes size, and here the page never scrolls, so rows further
+   down never loaded. Moving between rows flips the page's height by one
+   unseen pixel, which tells it to look again. */
+html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows']:has(> :nth-child(odd):focus-within) {
+  margin-bottom: -4rem;
 }
 html[data-tv][data-nav] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] > * + * {
   margin-top: 4rem !important;
