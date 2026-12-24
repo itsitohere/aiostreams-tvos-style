@@ -26,6 +26,7 @@
  *  21. No downloads, cast fade
  *  22. One centred capsule
  *  23. Folding tabs, settings in the profile menu
+ *  29. Versions list
  */
 
 /* Off Apple devices: Inter with its optical sizes, from Google Fonts (the only
@@ -3246,4 +3247,134 @@ html[data-tv] [data-ui='settings-tab-group'] {
 [data-ui='settings-tab'][data-name='downloads'],
 [data-ui='settings-panel'][data-name='downloads'] {
   display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 29. Versions list (the streams you pick from when you press Play)
+ *     Badges, when you have a badge pack, go in a bigger row on top of each
+ *     version. The formatter's own lines, order and wrapping aren't touched.
+ * ------------------------------------------------------------------------- */
+[data-ui='dialog'][data-name='versions'] {
+  --vt-badge: 1.625rem;
+}
+@media (min-width: 1024px) {
+  [role='dialog'][data-name='versions'].max-w-4xl {
+    max-width: 66rem !important;
+  }
+}
+
+/* Quick filters with nothing in them are hidden (the picked one stays, so you
+   can always see what's on), and the whole row goes when none has anything. */
+[data-ui='versions-quick-filter'][data-empty]:not([aria-selected='true']) {
+  display: none !important;
+}
+[data-ui='versions-quick']:not(:has([data-ui='versions-quick-filter'][data-count]:not([data-empty]), [data-ui='versions-quick-filter'][data-count][aria-selected='true'])) {
+  display: none !important;
+}
+
+/* Each version: a flat dark card with a hairline. */
+[data-ui='versions-list'] > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem !important;
+}
+[data-ui='version'] {
+  border: 1px solid rgb(255 255 255 / 0.07) !important;
+  border-radius: var(--vt-radius) !important;
+  background: rgb(22 22 24 / 0.82) !important;
+}
+[data-ui='version']:hover {
+  border-color: rgb(255 255 255 / 0.16) !important;
+  background: rgb(36 36 39 / 0.88) !important;
+}
+[data-ui='version'][data-playing] {
+  border-color: rgb(255 255 255 / 0.4) !important;
+}
+[data-ui='version-play'] {
+  gap: 1rem !important;
+  padding: 0.875rem 1rem !important;
+  border-radius: calc(var(--vt-radius) - 1px) !important;
+}
+[data-ui='version-name'] {
+  font-weight: 600 !important;
+  color: #fff;
+}
+[data-ui='version-description'] {
+  line-height: 1.55 !important;
+  color: rgb(255 255 255 / 0.68) !important;
+}
+[data-ui='version-action'] {
+  color: rgb(255 255 255 / 0.6) !important;
+}
+[data-ui='version-action']:is(:hover, :focus-visible) {
+  color: #fff !important;
+}
+
+/* Badges first, over a hairline. Versions without any keep the app's layout. */
+[data-ui='version-play'] > span:has(> [data-ui='version-badges']) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-ui='version-play'] > span > [data-ui='version-badges'] {
+  order: -1;
+  align-items: center;
+  gap: 0.5rem 0.875rem !important;
+  min-height: 2.25rem;
+  margin: 0 0 0.625rem !important;
+  padding: 0 0 0.625rem !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.09);
+}
+/* The app's spacer for the "…" menu on phones and in the player's list: out of
+   the column, with the badge row leaving that room instead. */
+[data-ui='version-play'] > span:has(> [data-ui='version-badges']) > [aria-hidden] {
+  position: absolute;
+}
+[data-ui='version-badge'] {
+  height: var(--vt-badge) !important;
+  padding-inline: 0.625rem !important;
+  border-radius: 0.5rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+}
+[data-ui='version-badge']:has(img) {
+  height: auto !important;
+}
+/* Only a badge with its own fill or outline needs room inside it. */
+[data-ui='version-badge']:has(img):not([style*='background-color: rgb('], [style*='border-color: rgb(']) {
+  padding-inline: 0 !important;
+}
+[data-ui='version-badge'] img {
+  height: var(--vt-badge) !important;
+  max-height: none !important;
+  max-width: 8rem !important;
+}
+
+/* The app's "…" button sits over the top corner on phones and in the player's
+   list; badges wrap before it. */
+[data-ui='version-play'] > span:has(> [aria-hidden]:not([class*='sm:hidden'])) > [data-ui='version-badges'] {
+  padding-inline-end: 2.25rem !important;
+}
+@media (max-width: 639px) {
+  [data-ui='dialog'][data-name='versions'] {
+    --vt-badge: 1.375rem;
+  }
+  [data-ui='version-play'] > span > [data-ui='version-badges'] {
+    gap: 0.375rem 0.625rem !important;
+    padding-inline-end: 2.25rem !important;
+  }
+}
+
+/* The filter row lines up with the search field and the list; the room rows of
+   cards keep at their edges isn't needed here. */
+html [data-ui='dialog'][data-name='versions'] [data-ui='versions-quick'] .UI-Carousel__content {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+/* TV: solid cards, nothing to blend, and the one you're on a shade lighter. */
+html[data-tv] [data-ui='version'] {
+  background: #161618 !important;
+  transition: none !important;
+}
+html[data-tv] [data-ui='version']:focus-within {
+  background: #242427 !important;
 }
