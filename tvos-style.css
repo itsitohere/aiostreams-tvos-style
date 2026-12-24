@@ -2107,7 +2107,9 @@ html[data-tv] [data-ui='player-clock'] {
 [data-ui='calendar-day'][data-today] {
   box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7);
 }
-[data-ui='calendar-day-art'] {
+/* A day with several episodes stacks their art and hides all but one with
+   opacity-0, so leave the hidden ones alone. */
+[data-ui='calendar-day-art']:not(.opacity-0) {
   opacity: 0.7 !important;
 }
 [data-ui='calendar-entry'] p:first-child {
