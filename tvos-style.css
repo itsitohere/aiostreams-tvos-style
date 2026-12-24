@@ -1890,8 +1890,7 @@ html:not([data-tv]) [data-ui='player-bottom-bar'] {
     filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.45));
   }
   html:not([data-tv]) [data-ui='player-title'] [data-name='name'] {
-    font-size: 0.9375rem !important;
-    line-height: 1.25rem;
+    font-size: 0.9375rem;
   }
   html:not([data-tv]) [data-ui='player-title'] [data-name='detail'] {
     font-size: 0.75rem !important;
