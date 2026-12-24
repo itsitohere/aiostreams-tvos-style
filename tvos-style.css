@@ -3294,7 +3294,6 @@ html[data-tv] [data-ui='settings-tab-group'] {
   border-radius: calc(var(--vt-radius) - 1px) !important;
 }
 [data-ui='version-name'] {
-  font-weight: 600 !important;
   color: #fff;
 }
 [data-ui='version-description'] {
