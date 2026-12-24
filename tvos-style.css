@@ -1890,7 +1890,8 @@ html:not([data-tv]) [data-ui='player-bottom-bar'] {
     filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.45));
   }
   html:not([data-tv]) [data-ui='player-title'] [data-name='name'] {
-    font-size: 0.9375rem;
+    font-size: 0.9375rem !important;
+    line-height: 1.25rem;
   }
   html:not([data-tv]) [data-ui='player-title'] [data-name='detail'] {
     font-size: 0.75rem !important;
@@ -2819,6 +2820,63 @@ body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Mo
 }
 body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
   content: 'Random pick';
+}
+/* Labels that pop up when you point at the folder in the menu bar, or at the
+   folder button on a title page. Only read on devices with a mouse, so a TV or
+   phone never has to watch the page for them. */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-tv]) body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] [data-state$='open'], [data-ui='item-action'][data-name='favourite'][data-state$='open']) .UI-Tooltip__root {
+    --aio-tooltip-label: 'Library';
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+  html:not([data-tv]) body:has([data-ui='item-action'][data-name='favourite'][data-state$='open']) .UI-Tooltip__root {
+    --aio-tooltip-label: 'Add to Library';
+  }
+  html:not([data-tv]) body:has([data-ui='item-action'][data-name='favourite'][data-active][data-state$='open']) .UI-Tooltip__root {
+    --aio-tooltip-label: 'Remove from Library';
+  }
+  html:not([data-tv]) body:has([data-name='favourites'][data-state$='open'], [data-name='favourites'] [data-state$='open'], [data-ui='item-action'][data-name='favourite'][data-state$='open']) .UI-Tooltip__root::after {
+    content: var(--aio-tooltip-label);
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+/* The Library page with nothing in it, or when it can't load. */
+html:not([data-tv]) [data-page='favourites'] :is([data-nav-start] + p, [data-luffy-error-title]) {
+  font-size: 0 !important;
+}
+html:not([data-tv]) [data-page='favourites'] :is([data-nav-start] + p, [data-luffy-error-title])::after {
+  content: 'Nothing in your library yet.';
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+html:not([data-tv]) [data-page='favourites'] [data-luffy-error-title]::after {
+  content: 'Could not load your library';
+}
+/* Settings: "Start on" (Library is always fourth in its list), and what
+   Discord shows (seventh in the card). Computers and phones only. */
+@media (hover: hover) and (pointer: fine), (max-width: 1023px) {
+  html:not([data-tv]) :is(
+      [data-ui='settings-card-item'] button[role='combobox']:has(~ select > option[value='favourites']) > span:first-child,
+      [data-ui='settings-card'][data-name='discord'] [data-ui='settings-card-item']:nth-child(7) label
+    ),
+  html:not([data-tv]) body:has([data-ui='settings-card-item'] button[role='combobox'][data-state='open'] ~ select > option:is([value='home'], [value='discover'], [value='live'], [value='favourites'], [value='calendar'], [value='activity'], [value='downloads'])) .UI-Select__item:nth-child(4) > span:first-child {
+    font-size: 0 !important;
+  }
+  html:not([data-tv]) :is(
+      [data-ui='settings-card-item'] button[role='combobox']:has(~ select > option[value='favourites']) > span:first-child,
+      [data-ui='settings-card'][data-name='discord'] [data-ui='settings-card-item']:nth-child(7) label
+    )::after,
+  html:not([data-tv]) body:has([data-ui='settings-card-item'] button[role='combobox'][data-state='open'] ~ select > option:is([value='home'], [value='discover'], [value='live'], [value='favourites'], [value='calendar'], [value='activity'], [value='downloads'])) .UI-Select__item:nth-child(4) > span:first-child::after {
+    content: 'Library';
+    font-size: 1rem;
+  }
+  html:not([data-tv]) [data-ui='settings-card'][data-name='discord'] [data-ui='settings-card-item']:nth-child(7) label::after {
+    font-size: 0.9375rem !important;
+    line-height: 1.25rem;
+  }
 }
 
 /* ---------------------------------------------------------------------------
