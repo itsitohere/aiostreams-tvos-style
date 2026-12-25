@@ -30,7 +30,6 @@
  *  30. Player: next episode, menus, skip
  *  31. Watched episodes
  *  32. Clearer glass in the top bar
- *  33. Rank numbers
  */
 
 /* Off Apple devices: Inter with its optical sizes, from Google Fonts (the only
@@ -3607,27 +3606,4 @@ html:not([data-tv]) [data-ui='skip-segment'] button:is(:hover, :focus-visible) {
       backdrop-filter: blur(16px) saturate(1.8);
     }
   }
-}
-
-/* ---------------------------------------------------------------------------
- * 33. Rank numbers
- *     1 to 10 under the first catalog on Home. For another catalog, swap both
- *     halves of each :is(...) for [data-row='view:<id>'], the id being what
- *     follows /discover/ in that catalog's address.
- * ------------------------------------------------------------------------- */
-:is([data-ui='home-rows'] > [data-row^='view:']:first-child, [data-ui='home-rows'] > :not([data-row^='view:']) + [data-row^='view:']) {
-  counter-reset: rank;
-}
-:is([data-ui='home-rows'] > [data-row^='view:']:first-child, [data-ui='home-rows'] > :not([data-row^='view:']) + [data-row^='view:']) [data-ui='media-row-item'] {
-  counter-increment: rank;
-}
-:is([data-ui='home-rows'] > [data-row^='view:']:first-child, [data-ui='home-rows'] > :not([data-row^='view:']) + [data-row^='view:']) [data-ui='media-row-item']:nth-child(-n + 10)::after {
-  content: counter(rank);
-  display: block;
-  margin-top: 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #fff;
 }
