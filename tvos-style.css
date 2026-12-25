@@ -197,14 +197,17 @@ body {
   display: none !important;
 }
 
-/* "Favourites" is called Library. */
+/* "Favourites" is called Library. The app's word is shrunk to nothing rather
+   than made invisible: the app's own renderer draws nothing at all inside an
+   invisible box, so the new word would go with it. Each place gives the new
+   word its size, as it can't be taken from the shrunk one. */
 :is(
     [data-ui='sidebar'] .UI-VerticalMenu__item[data-name='favourites'] .UI-VerticalMenu__itemContent > span:not(:has(svg)),
     :is([data-ui='mobile-nav-item'], [data-ui='rail-item'], [data-ui='nav-item'])[data-name='favourites'] > span:not(:has(svg)),
     [data-page='favourites'] [data-ui='page-title']
   ) {
-  position: relative !important;
-  visibility: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
 }
 :is(
     [data-ui='sidebar'] .UI-VerticalMenu__item[data-name='favourites'] .UI-VerticalMenu__itemContent > span:not(:has(svg)),
@@ -212,15 +215,20 @@ body {
     [data-page='favourites'] [data-ui='page-title']
   )::after {
   content: 'Library';
-  position: absolute;
-  inset: 0;
-  visibility: visible !important;
-  pointer-events: none;
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  text-align: inherit;
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
   white-space: nowrap;
+}
+[data-ui='mobile-nav-item'][data-name='favourites'] > span:not(:has(svg))::after {
+  font-size: 0.65rem !important;
+}
+[data-ui='rail-item'][data-name='favourites'] > span:not(:has(svg))::after {
+  font-size: 0.7rem !important;
+}
+[data-page='favourites'] [data-ui='page-title']::after {
+  font-size: 1.875rem !important;
+  line-height: 1.2 !important;
 }
 [data-ui='item-menu'] [data-name='favourite'] {
   --aio-watchlist-label: 'Add to Library';
@@ -240,42 +248,20 @@ body {
 [data-ui='item-menu'] [data-name='favourite']:has(svg path[d^='M20.205 4.791']) {
   --aio-watchlist-label: 'Remove from Library';
 }
-/* Folder icons for Library. */
-@supports (d: path('M0 0')) {
-  svg path[d^='M12 4.595a5.904'] {
-    d: path('M20 5h-8.586L9.707 3.293A.997.997 0 0 0 9 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2zM4 19V7h16l.002 12H4z') !important;
-  }
-  svg path[d^='M20.205 4.791'] {
-    d: path('M20 5h-8.586L9.707 3.293A.997.997 0 0 0 9 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2z') !important;
-  }
+/* Folder icons for Library: the heart is hidden and its box is filled in the
+   icon's own colour, cut to the shape of a folder. The app's own renderer
+   doesn't redraw a shape changed with d: path(), which this used before. */
+svg:has(> path:is([d^='M12 4.595a5.904'], [d^='M20.205 4.791'])) {
+  box-sizing: border-box !important;
+  padding: 0 0 0 1em !important; /* leaves the heart no room to be drawn in */
+  background-color: currentColor !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 5h-8.586L9.707 3.293A.997.997 0 0 0 9 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2zM4 19V7h16l.002 12H4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
 }
-html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:first-child:not(:last-child) {
-  visibility: visible !important;
+svg:has(> path[d^='M20.205 4.791']) {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 5h-8.586L9.707 3.293A.997.997 0 0 0 9 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V7c0-1.103-.897-2-2-2z'/%3E%3C/svg%3E") !important;
 }
-html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:first-child:not(:last-child)::after {
-  content: none !important;
+svg path:is([d^='M12 4.595a5.904'], [d^='M20.205 4.791']) {
   display: none !important;
-}
-html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:first-child:not(:last-child) svg {
-  visibility: visible !important;
-}
-html[data-nav='tv-rail'] [data-ui='nav-item'][data-name='favourites'] > span:last-child:not(:first-child)::after {
-  text-align: start !important;
-}
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*))) {
-  position: relative !important;
-  visibility: hidden !important;
-}
-[data-ui='item-page'] :is([data-ui='item-action'][data-name='favourite'] :is(span, div, p, label):not(:has(*)))::after {
-  content: 'Library';
-  position: absolute;
-  inset: 0;
-  visibility: visible !important;
-  pointer-events: none;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
-  white-space: nowrap;
 }
 
 /* Card menus: a dark glass panel with soft rows. */
@@ -338,13 +324,8 @@ html:not([data-tv]) [data-ui='top-tabs-pages'] [data-ui='nav-item']:focus-visibl
   background: #fff !important;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.3) !important;
 }
-/* "Library" takes its own width in the tab bar, not the width of "Favorites". */
-[data-ui='top-tabs-pages'] [data-ui='nav-item'][data-name='favourites'] > span:not(:has(svg)):not(.hidden) {
-  visibility: visible !important;
-  font-size: 0 !important;
-}
+/* "Library" at the size of the other tabs. */
 [data-ui='top-tabs-pages'] [data-ui='nav-item'][data-name='favourites'] > span:not(:has(svg))::after {
-  position: static !important;
   font-size: 0.9375rem !important;
 }
 html:not([data-tv]) [data-ui='top-tabs-end'] [data-ui='nav-item'] {
@@ -2800,22 +2781,22 @@ html:not([data-tv]) body:has(> [data-ui='top-menu'][data-state='open']) [data-ui
 /* The caption under the folder on the phone title page, and in its More sheet. */
 [data-ui$='-action']:not([data-ui='item-action'])[data-name='favourite'] > span:last-child,
 body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title {
-  position: relative !important;
-  visibility: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
 }
-[data-ui$='-action']:not([data-ui='item-action'])[data-name='favourite'] > span:last-child::after,
-body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
+[data-ui$='-action']:not([data-ui='item-action'])[data-name='favourite'] > span:last-child::after {
   content: 'Library';
-  position: absolute;
-  inset: 0;
-  visibility: visible !important;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
   white-space: nowrap;
 }
 body:has([data-page='favourites']) [data-ui='dialog'][data-name='random'] .UI-Modal__title::after {
   content: 'Random pick';
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.375;
+  white-space: nowrap;
 }
 /* Labels that pop up when you point at the folder in the menu bar, or at the
    folder button on a title page (on a TV, when the remote is on it). Phones
