@@ -30,6 +30,8 @@
  *  30. Player: next episode, menus, skip
  *  31. Watched episodes
  *  32. Clearer glass in the top bar
+ *  33. TV layout: side rail
+ *  34. TV layout on a computer
  */
 
 /* Off Apple devices: Inter with its optical sizes, from Google Fonts (the only
@@ -3605,5 +3607,125 @@ html:not([data-tv]) [data-ui='skip-segment'] button:is(:hover, :focus-visible) {
       -webkit-backdrop-filter: blur(16px) saturate(1.8);
       backdrop-filter: blur(16px) saturate(1.8);
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 33. TV layout: side rail
+ * ------------------------------------------------------------------------- */
+/* Shut, the rail draws a second set of icons with no names on them, in the
+   same order as its buttons. Where a button is a hidden page (section 3), the
+   icon in the same place goes too, so the two line up. */
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(3)) > [aria-hidden] > :nth-child(3),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(4)) > [aria-hidden] > :nth-child(4),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(5)) > [aria-hidden] > :nth-child(5),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(6)) > [aria-hidden] > :nth-child(6),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(7)) > [aria-hidden] > :nth-child(7),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(8)) > [aria-hidden] > :nth-child(8),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(9)) > [aria-hidden] > :nth-child(9),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(10)) > [aria-hidden] > :nth-child(10),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(11)) > [aria-hidden] > :nth-child(11),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(12)) > [aria-hidden] > :nth-child(12),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(13)) > [aria-hidden] > :nth-child(13),
+[data-ui='tv-rail']:has(> div:last-child > :is([data-name='discover'], [data-name='party'], [data-name='downloads'], [data-name='playlists']):nth-child(14)) > [aria-hidden] > :nth-child(14) {
+  display: none !important;
+}
+/* The first card of a row lifts past the edge of the rows' own box, which cut
+   it off. The box starts a little further left; the cards stay put. */
+@media (min-width: 1024px) {
+  html[data-tv][data-nav='tv-rail'] [data-page='home'] [data-ui='hero']:not([data-follow]) ~ [data-ui='home-rows'] {
+    margin-inline-start: -1.5rem !important;
+    padding-inline-start: 1.5rem !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 34. TV layout on a computer (the desktop app with TV layout on)
+ *     A computer can draw the glass and shadows a TV goes without, and may
+ *     have a mouse. TVs never match this. Remove this section to give
+ *     computers the plain TV look.
+ * ------------------------------------------------------------------------- */
+html[data-tv][data-host='desktop'] :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35) !important;
+  transition: transform var(--vt-time) var(--vt-ease), box-shadow var(--vt-time) var(--vt-ease) !important;
+}
+html[data-tv][data-host='desktop'] :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='episode-card']):focus-within :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']),
+html[data-tv][data-host='desktop'] [data-focus='own']:focus-visible :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
+  box-shadow: 0 0 0 3px #fff, 0 22px 42px rgb(0 0 0 / 0.6) !important;
+}
+html[data-tv][data-host='desktop'] :is([data-ui='hero-action'], [data-ui='item-action'], [data-ui='season-pill']):focus-visible {
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.4) !important;
+}
+@supports (backdrop-filter: blur(1px)) {
+  html[data-tv][data-host='desktop'] [data-ui='top-tabs']:not([data-style='fade']) :is([data-ui='top-tabs-pages'], [data-ui='top-tabs-end']) {
+    background: rgb(40 40 44 / 0.5) !important;
+    -webkit-backdrop-filter: blur(var(--vt-blur)) saturate(1.7);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.7);
+  }
+  html[data-tv][data-host='desktop'] :is([data-ui='hero-action'], [data-ui='item-action']):not([data-name='play']) {
+    -webkit-backdrop-filter: blur(var(--vt-blur)) saturate(1.5);
+    backdrop-filter: blur(var(--vt-blur)) saturate(1.5);
+  }
+  html[data-tv][data-host='desktop'] [data-ui='wide-card'] [data-ui='wide-card-meta'] {
+    background: rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  html[data-tv][data-host='desktop'] :is([data-ui='next-episode-card'], [data-ui='player-menu']) {
+    background: rgb(24 24 28 / 0.82) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(1.7);
+    backdrop-filter: blur(30px) saturate(1.7);
+  }
+}
+
+/* Mouse: the same lift and white buttons as the normal desktop layout. The
+   white edge stays with the card the remote is on. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-tv][data-host='desktop'] :is([data-ui='poster-card'], [data-ui='wide-card'], [data-ui='episode-card']):hover:not(:focus-within) :is([data-ui='poster-card-image'], [data-ui='wide-card-image'], [data-ui='episode-image']) {
+    transform: scale(var(--vt-lift)) translateY(-2px);
+    box-shadow: 0 22px 42px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.35) !important;
+  }
+  html[data-tv][data-host='desktop'] :is([data-ui='hero-action'], [data-ui='item-action'], [data-ui='season-pill']):hover {
+    transform: scale(1.06);
+    background: #fff !important;
+    color: #000 !important;
+  }
+  html[data-tv][data-host='desktop'] [data-page='home'] [data-ui='hero-action']:not([data-name='play']):hover:not(:focus-visible) {
+    background: #fff !important;
+  }
+  html[data-tv][data-host='desktop'] :is([data-ui='hero-action'], [data-ui='item-action']):hover svg {
+    color: #000 !important;
+  }
+  html[data-tv][data-host='desktop'] [data-ui='player-bottom-bar'] [data-ui='player-button']:hover {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  html[data-tv][data-host='desktop'] :is([data-ui='top-tabs'], [data-ui='tv-rail']) [data-ui='nav-item']:hover:not(:focus-visible) {
+    background: rgb(255 255 255 / 0.24) !important;
+    color: #fff !important;
+  }
+  /* The top bar slides away while you're in the rows or on a title's buttons,
+     where a mouse couldn't get it back. Moving to the top edge brings it down. */
+  html[data-tv][data-host='desktop'] [data-ui='top-tabs']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 180%;
+    height: 1rem;
+  }
+  html[data-tv][data-host='desktop'][data-nav] [data-ui='top-tabs']:hover {
+    transform: none !important;
+  }
+  html[data-tv][data-host='desktop'] [data-ui='top-tabs']:hover::after {
+    top: 0;
+    height: 100%;
+    z-index: -1;
+    animation: vt-top-edge 300ms step-end;
+  }
+}
+/* Keeps the pointer on the bar while it slides down to it. */
+@keyframes vt-top-edge {
+  from {
+    height: 280%;
   }
 }
